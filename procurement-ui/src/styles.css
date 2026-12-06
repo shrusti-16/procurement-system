@@ -1,0 +1,4 @@
+@import "bootstrap/dist/css/bootstrap.min.css";
+@media print {
+  nav, .btn { display: none !important; }
+}

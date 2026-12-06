@@ -1,0 +1,28 @@
+{
+  "info": {
+    "name": "Procurement API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:8080/api" }],
+  "item": [
+    { "name": "Suppliers - Create", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"supplierCode\":\"SUP001\",\"companyName\":\"Acme Steel Pvt Ltd\",\"contactPerson\":\"Ravi Kumar\",\"email\":\"ravi@acmesteel.com\",\"phone\":\"9876543210\",\"address\":\"12 Industrial Area\",\"city\":\"Bengaluru\",\"status\":\"ACTIVE\"}" }, "url": "{{baseUrl}}/suppliers" } },
+    { "name": "Suppliers - Get all", "request": { "method": "GET", "url": "{{baseUrl}}/suppliers" } },
+    { "name": "Suppliers - Get by id", "request": { "method": "GET", "url": "{{baseUrl}}/suppliers/1" } },
+    { "name": "Suppliers - Update (PUT)", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"supplierCode\":\"SUP001\",\"companyName\":\"Acme Steel Pvt Ltd\",\"contactPerson\":\"Ravi Kumar\",\"email\":\"ravi@acmesteel.com\",\"phone\":\"9876543210\",\"address\":\"12 Industrial Area\",\"city\":\"Mysuru\",\"status\":\"ACTIVE\"}" }, "url": "{{baseUrl}}/suppliers/1" } },
+    { "name": "Suppliers - Delete unused supplier (204)", "request": { "method": "DELETE", "url": "{{baseUrl}}/suppliers/2" } },
+    { "name": "Suppliers - Duplicate code (409)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"supplierCode\":\"SUP001\",\"companyName\":\"Acme Steel Pvt Ltd\",\"status\":\"ACTIVE\"}" }, "url": "{{baseUrl}}/suppliers" } },
+    { "name": "Suppliers - Invalid input (400)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"supplierCode\":\"SUP003\",\"companyName\":\"Test Co\",\"email\":\"not-an-email\",\"phone\":\"abc\",\"status\":\"ACTIVE\"}" }, "url": "{{baseUrl}}/suppliers" } },
+    { "name": "Suppliers - Delete referenced supplier (409)", "request": { "method": "DELETE", "url": "{{baseUrl}}/suppliers/1" } },
+    { "name": "Products - Create", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"sku\":\"SKU001\",\"productName\":\"Steel Rod 12mm\",\"description\":\"TMT bar\",\"unit\":\"KG\",\"standardPrice\":65.50,\"active\":true}" }, "url": "{{baseUrl}}/products" } },
+    { "name": "Products - Get all", "request": { "method": "GET", "url": "{{baseUrl}}/products" } },
+    { "name": "Products - Negative price (400)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"sku\":\"SKU002\",\"productName\":\"Test\",\"unit\":\"KG\",\"standardPrice\":-5,\"active\":true}" }, "url": "{{baseUrl}}/products" } },
+    { "name": "Requisitions - Create", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"requestNumber\":\"REQ001\",\"requestDate\":\"2026-12-03\",\"department\":\"Construction\",\"requestedBy\":\"Anita\",\"requiredDate\":\"2026-12-20\",\"product\":{\"productId\":1},\"quantity\":500,\"estimatedPrice\":32750.00,\"status\":\"SUBMITTED\",\"remarks\":\"Urgent\"}" }, "url": "{{baseUrl}}/requisitions" } },
+    { "name": "Requisitions - Get all", "request": { "method": "GET", "url": "{{baseUrl}}/requisitions" } },
+    { "name": "Quotations - Create", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"quotationNumber\":\"QT001\",\"supplier\":{\"supplierId\":1},\"requisition\":{\"requisitionId\":1},\"quotationDate\":\"2026-12-04\",\"validityDate\":\"2026-12-30\",\"quotedAmount\":31000.00,\"deliveryDays\":7,\"status\":\"RECEIVED\"}" }, "url": "{{baseUrl}}/quotations" } },
+    { "name": "Quotations - By requisition", "request": { "method": "GET", "url": "{{baseUrl}}/quotations?requisitionId=1" } },
+    { "name": "Purchase Orders - Create", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"poNumber\":\"PO001\",\"supplier\":{\"supplierId\":1},\"requisition\":{\"requisitionId\":1},\"orderDate\":\"2026-12-05\",\"expectedDeliveryDate\":\"2026-12-15\",\"totalAmount\":31000.00,\"status\":\"CREATED\"}" }, "url": "{{baseUrl}}/purchase-orders" } },
+    { "name": "Purchase Orders - Update delivery date (PUT)", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"poNumber\":\"PO001\",\"supplier\":{\"supplierId\":1},\"requisition\":{\"requisitionId\":1},\"orderDate\":\"2026-12-05\",\"expectedDeliveryDate\":\"2026-12-18\",\"totalAmount\":31000.00,\"status\":\"CREATED\"}" }, "url": "{{baseUrl}}/purchase-orders/1" } },
+    { "name": "Purchase Orders - Get all", "request": { "method": "GET", "url": "{{baseUrl}}/purchase-orders" } },
+    { "name": "Dashboard - Summary", "request": { "method": "GET", "url": "{{baseUrl}}/dashboard" } }
+  ]
+}
